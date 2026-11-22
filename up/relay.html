@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body><p id="s">loading…</p><script>
+const q=new URLSearchParams(location.search);const src=q.get('src'),name=q.get('name')||'video.mp4';
+const target=window.opener||window.parent;
+fetch(src,{cache:'no-store'}).then(r=>r.blob()).then(b=>{const f=new File([b],name,{type:b.type||'video/mp4'});
+target.postMessage({costnerdFile:f},'*');document.getElementById('s').textContent='sent '+b.size;setTimeout(()=>{try{window.close()}catch(e){}},1500);})
+.catch(e=>{target.postMessage({costnerdError:String(e)},'*');document.getElementById('s').textContent='error '+e;});
+</script></body></html>
