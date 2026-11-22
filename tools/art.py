@@ -813,3 +813,34 @@ def fries(S=700, label="FREE", color=BLUE):
 
 
 ART.update({"fries": fries})
+
+
+def toll_box(S=700, label="TOLL", fee="$6.95"):
+    """A generic windshield toll transponder box with a price sticker (no brand)."""
+    c = C(S)
+    c.rect(180, 300, 820, 700, (62, 60, 66, 255), r=60)
+    c.rect(230, 350, 770, 650, (90, 88, 96, 255), r=40, ow=8, shadow=False)
+    c.ell(270, 420, 370, 520, GREEN, ow=8, shadow=False)
+    c.text(560, 500, label, 110 if len(label) <= 4 else 80, CREAM)
+    c.line([(420, 300), (420, 220)], INK, 14); c.line([(580, 300), (580, 220)], INK, 14)
+    c.rect(330, 170, 670, 240, SILVER, r=20, ow=8, shadow=False)
+    if fee:
+        c.rect(560, 600, 900, 780, YEL, r=20)
+        c.text(730, 690, fee, 84 if len(fee) <= 5 else 64, INK)
+    return c.done()
+
+
+def car_key(S=700, tag="RENTAL"):
+    """A plain car key fob on a ring with a paper tag."""
+    c = C(S)
+    c.ell(180, 160, 400, 380, (0, 0, 0, 0), ow=22, shadow=False)
+    c.rect(330, 330, 620, 820, (40, 38, 42, 255), r=90)
+    c.ell(410, 430, 540, 560, RED, ow=8, shadow=False); c.ell(410, 600, 540, 730, SILVER, ow=8, shadow=False)
+    if tag:
+        c.line([(300, 330), (660, 260)], INK, 8)
+        c.rect(620, 180, 900, 360, LIGHT, r=18)
+        c.text(760, 270, tag, 60 if len(tag) <= 6 else 44, INK)
+    return c.done()
+
+
+ART.update({"toll_box": toll_box, "car_key": car_key})
