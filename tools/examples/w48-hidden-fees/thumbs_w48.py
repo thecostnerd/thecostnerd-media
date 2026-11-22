@@ -20,6 +20,19 @@ def make(P, lines, hl, obj, seed=5, W=1080, H=1920):
     im.paste(obj, ((W - obj.width) // 2, top + (avail - obj.height) // 2), obj)
     r = 150; lg = LOGO.resize((2 * r, 2 * r)); im.paste(lg, (W // 2 - r, H - 200 - r), lg)
     return im
+def make_tt(P, lines, hl, obj, seed=5, W=1080, H=1920):
+    """TikTok cover: everything inside the centre 3:4 crop (y 240-1680) that the profile grid shows, with side margins."""
+    im = T.bg(W, H, P); y = 300
+    for i, (s, size) in enumerate(lines):
+        size = fitsize(s, int(size * 0.78), W=860); f = T.F(T.BLACK, size); w = ImageDraw.Draw(im).textlength(s, font=f)
+        T.txt(im, P, ((W - w) / 2, y), s, f, hl=(i in hl), seed=seed + i); y += int(size * 1.12)
+    bb = obj.getbbox()
+    if bb: obj = obj.crop(bb)
+    r = 90; top = y + 40; avail = (1680 - 2 * r - 40) - top; k = min(620 / obj.width, avail / obj.height)
+    obj = obj.resize((int(obj.width * k), int(obj.height * k)), Image.LANCZOS)
+    im.paste(obj, ((W - obj.width) // 2, top + (avail - obj.height) // 2), obj)
+    lg = LOGO.resize((2 * r, 2 * r)); im.paste(lg, (W // 2 - r, 1680 - 2 * r - 10), lg)
+    return im
 LT = (255, 252, 244, 255)
 D = {
  1: ("meralco-owes-you-a-refund", [("MERALCO", 230), ("OWES YOU", 150), ("₱9.5B", 230)], {2},
@@ -43,7 +56,7 @@ if __name__ == "__main__":
     for n, (slug, lines, hl, objf) in D.items():
         def o():
             x = objf(); return x.convert("RGBA") if x.mode != "RGBA" else x
-        make(T.PALS["red"], lines, hl, o(), seed=n).convert("RGB").save(f"{out}/w48-{n}-{slug}-tiktok-cover.jpg", quality=92)
+        make_tt(T.PALS["red"], lines, hl, o(), seed=n).convert("RGB").save(f"{out}/w48-{n}-{slug}-tiktok-cover.jpg", quality=92)
         if n in SHORT_DAYS:
             for k, pk in enumerate(("yellow", "specs", "red"), 1):
                 make(T.PALS[pk], lines, hl, o(), seed=n * 10 + k).convert("RGB").save(f"{out}/w48-{n}-{slug}-short-thumbnail-{k}-{pk}.jpg", quality=92)
