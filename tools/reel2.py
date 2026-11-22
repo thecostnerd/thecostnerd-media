@@ -203,13 +203,29 @@ def frame(beat, W, H, lt, dur, mode="reel", prev_bg=None, page=None, total_pages
     return img
 
 
+_LOGO = {}
+def _logo(r):
+    """Circular logo at radius r (assets/logo-circle.png), cached per size."""
+    if r < 2: return None
+    if r not in _LOGO:
+        import os
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "logo-circle.png")
+        _LOGO[r] = Image.open(p).convert("RGBA").resize((2 * r, 2 * r), Image.LANCZOS) if os.path.exists(p) else None
+    return _LOGO[r]
+
+
 def end_frame(img, beat, W, H, lt, mode, pal):
     d = ImageDraw.Draw(img)
     k = ease_out_back(min(1, lt / 0.45))
     cx, cy = W // 2, int(H * (0.36 if mode == "reel" else 0.30))
     r = int(230 * max(0.05, k))
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(216, 38, 30), outline=(24, 22, 20), width=10)
-    if k > 0.7: specs_mark(d, cx, cy + 10, int(82 * min(1, k)))
+    logo = _logo(r)
+    if logo is not None:  # circular brand logo (owner, Nov 22)
+        img.paste(logo, (cx - r, cy - r), logo)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(24, 22, 20), width=8)
+    else:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(216, 38, 30), outline=(24, 22, 20), width=10)
+        if k > 0.7: specs_mark(d, cx, cy + 10, int(82 * min(1, k)))
     y = cy + 290
     if beat.get("cta"):  # action-first end card: the CTA is the headline, handle underneath
         f3, ls, s3 = fit(beat["end"], BLACK, W - 160, 360, 92)
