@@ -844,3 +844,75 @@ def car_key(S=700, tag="RENTAL"):
 
 
 ART.update({"toll_box": toll_box, "car_key": car_key})
+
+
+# ---- W49 rent week (Nov 29, 2026) ----
+def apartment(S=700, sign="FOR RENT", price="$1,600", color=KRAFT):
+    """Generic mid-rise apartment block with a rent sign."""
+    c = C(S)
+    c.rect(220, 120, 780, 900, color, r=8)
+    c.rect(190, 90, 810, 150, KRAFT2, r=8)
+    for r_ in range(4):
+        for k in range(3):
+            x = 270 + k * 170; y = 190 + r_ * 140
+            c.rect(x, y, x + 110, y + 90, (190, 216, 240, 255), r=6, ow=8, shadow=False)
+    c.rect(440, 760, 560, 900, BROWN, r=6, ow=8, shadow=False)
+    c.rect(560, 640, 960, 860, LIGHT, r=16)
+    c.text(760, 700, sign, 50, RED, XB)
+    c.text(760, 790, price, 84 if len(price) <= 6 else 64, INK)
+    return c.done()
+
+
+def meter(S=700, reading="₱30", unit="/kWh", label="SUBMETER"):
+    """Generic electric meter with a rate readout (no utility branding)."""
+    c = C(S)
+    c.rect(230, 80, 770, 920, (214, 214, 208, 255), r=60)
+    c.ell(290, 150, 710, 570, LIGHT, ow=12, shadow=False)
+    c.d.rounded_rectangle(c.p(340, 250, 660, 360), radius=c.w(12), fill=INK)
+    c.text(500, 305, reading, 74 if len(reading) <= 4 else 58, YEL, MONOB)
+    c.text(500, 430, unit, 52, GREY, XB)
+    c.line([(500, 520), (600, 470)], RED, 14)
+    c.rect(300, 640, 700, 760, YEL, r=20, ow=10)
+    c.text(500, 700, label, 50 if len(label) <= 9 else 40, INK, XB)
+    c.line([(400, 920), (400, 980)], INK, 20); c.line([(600, 920), (600, 980)], INK, 20)
+    return c.done()
+
+
+def lease(S=700, title="LEASE", rows=(("Rent", "$1,400"), ("Fees", "+$80")), stamp=""):
+    """A lease document with line items and an optional stamp."""
+    c = C(S)
+    c.rect(200, 70, 800, 930, LIGHT, r=14)
+    c.text(500, 170, title, 92, INK)
+    c.line([(260, 240), (740, 240)], INK, 10)
+    for i, (a, b) in enumerate(rows):
+        y = 330 + i * 110
+        c.text(270, y, a, 52, INK, XB, anchor="lm"); c.text(730, y, b, 56, RED if b.startswith("+") else INK, BLACK, anchor="rm")
+    for i in range(3):
+        y = 330 + len(rows) * 110 + i * 60
+        c.line([(270, y), (730, y)], (226, 220, 206, 255), 10)
+    c.line([(270, 850), (520, 850)], INK, 8); c.text(270, 880, "SIGN HERE", 30, GREY, XB, anchor="lm")
+    if stamp:
+        c.rect(520, 760, 780, 880, RED, r=12, ow=8, shadow=False); c.text(650, 820, stamp, 44 if len(stamp) <= 8 else 34, LIGHT, XB)
+    return c.done()
+
+
+ART.update({"apartment": apartment, "meter": meter, "lease": lease})
+
+
+def atm(S=700, screen="$4.86", sub="FEE"):
+    """Generic cash machine (no bank branding) with a fee on screen."""
+    c = C(S)
+    c.rect(200, 60, 800, 940, (70, 74, 84, 255), r=40)
+    c.rect(250, 120, 750, 420, (30, 34, 40, 255), r=20, ow=10, shadow=False)
+    c.text(500, 230, screen, 120 if len(screen) <= 5 else 90, YEL)
+    c.text(500, 350, sub, 50, LIGHT, XB)
+    for r_ in range(3):
+        for k in range(3):
+            c.rect(300 + k * 110, 480 + r_ * 90, 380 + k * 110, 545 + r_ * 90, SILVER, r=10, ow=6, shadow=False)
+    c.rect(620, 480, 720, 720, RED, r=10, ow=6, shadow=False)
+    c.rect(280, 780, 720, 840, INK, r=10, shadow=False)
+    c.rect(380, 800, 620, 900, GREEN, r=6, ow=6, shadow=False); c.text(500, 852, "$", 60, LIGHT)
+    return c.done()
+
+
+ART.update({"atm": atm})
