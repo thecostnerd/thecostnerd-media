@@ -916,3 +916,32 @@ def atm(S=700, screen="$4.86", sub="FEE"):
 
 
 ART.update({"atm": atm})
+
+
+def gift_card(S=700, amount="$50", label="GIFT CARD", color=RED, bal=None):
+    """Generic gift card (no store branding) with a ribbon and an amount; optional balance chip."""
+    c = C(S)
+    c.rect(80, 250, 920, 770, color, r=56)
+    c.d.rectangle(c.p(600, 256, 680, 764), fill=YEL)
+    c.d.rectangle(c.p(86, 470, 914, 550), fill=YEL)
+    c.ell(560, 400, 660, 500, YEL, ow=10, shadow=False); c.ell(620, 400, 720, 500, YEL, ow=10, shadow=False)
+    c.text(330, 360, label, 58, LIGHT, XB)
+    c.text(330, 660, amount, 150 if len(amount) <= 4 else 110, LIGHT)
+    if bal:
+        c.rect(560, 150, 960, 290, LIGHT, r=30); c.text(760, 220, bal, 70, RED)
+    return c.done()
+
+
+def coffee(S=700, price="$5", fee=None):
+    """One takeaway coffee cup with a price tag; optional red fee chip."""
+    c = C(S)
+    c.d.polygon(c.p(300, 300, 700, 300, 650, 900, 350, 900), fill=LIGHT, outline=INK, width=c.w(12))
+    c.rect(270, 230, 730, 310, BROWN, r=20)
+    c.rect(330, 500, 670, 680, KRAFT, r=10, ow=10, shadow=False)
+    c.text(500, 590, price, 110, INK)
+    if fee:
+        c.rect(560, 70, 960, 220, RED, r=30); c.text(760, 145, fee, 90, LIGHT)
+    return c.done()
+
+
+ART.update({"gift_card": gift_card, "coffee": coffee})
