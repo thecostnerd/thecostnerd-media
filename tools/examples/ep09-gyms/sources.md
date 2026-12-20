@@ -1,0 +1,17 @@
+# Sources: Episode 9 · How Gyms Profit From Members Who Never Show Up (main Sun Jan 3, 2027)
+
+Researched Sun Dec 20, 2026. [S] = secondary source. Re-check before script lock.
+
+- **$75.26/month, 4.36 visits/month, $17.27 per visit; 10-visit pass $100 ($10/visit); 2.31 months last visit → cancel (~$187); monthly members 17% more likely enrolled after a year:** DellaVigna & Malmendier, "Paying Not to Go to the Gym", AER 96(3):694–719 (2006), Table 3 https://eml.berkeley.edu/~ulrike/Papers/gym.pdf
+- **Planet Fitness: ~20.8M members, 2,896 clubs, Classic from $15, Black Card $24.99, $49 annual fee billed once a year, joins typically higher in January, revenue $1,324.1M:** 10-K FY2025 https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm · ~7,200 members/club: our math · **Q3 2026: ~21.5M members, 2,962 clubs:** via Finviz [S] https://finviz.com/news/416588/planet-fitness-inc-announces-third-quarter-2026-results
+- **"Historically about 60% of joins came in the first quarter":** Q4 2025 call, Feb 24, 2026 [S] https://www.fool.com/earnings/call-transcripts/2026/02/24/planet-fitness-plnt-q4-2025-earnings-transcript
+- **Classic $10 → $15 in 2024, first increase in 26 years:** Fortune, May 10, 2024 [S] https://fortune.com/2024/05/10/planet-fitness-price-hike-classic-membership/
+- **~6,500 members per gym; ~300 capacity:** NPR Planet Money, Dec 30, 2014 [S, old] https://www.npr.org/sections/money/2014/12/30/373996649/why-we-sign-up-for-gym-memberships
+- **Cancel by mail, in person or online (member portal); ≥7 days before annual fee date:** PF FAQ (Dec 19, 2026) https://www.planetfitness.com/about-planet-fitness/customer-service/membership-faqs
+- **Strava "Quitter's Day" (second week of January):** [S] Strava research as reported annually — re-check exact day/source before lock.
+- **LA Fitness $69 annual fee:** https://welcome.lafitness.com/offers/ · **Crunch max $89:** NerdWallet [S] https://www.nerdwallet.com/finance/learn/crunch-fitness-membership-cost
+- **FTC v. Fitness International (LA Fitness), filed Aug 20, 2025; 600+ locations, 3.7M+ members; key tag + first 5 card digits; one employee; phone/email refused; tens of thousands of complaints; amended complaint Jan 26, 2026; pending:** https://www.ftc.gov/news-events/news/press-releases/2025/08/ftc-sues-la-fitness-making-it-difficult-consumers-cancel-gym-memberships · https://www.ftc.gov/legal-library/browse/cases-proceedings/la-fitness (all allegations; say "the FTC says")
+- **Equinox $600,000 (NY AG, May 30, 2025):** https://ag.ny.gov/press-release/2025/attorney-general-james-secures-600000-fitness-company-equinox-its-hard-cancel
+- **Click-to-cancel vacated Jul 8, 2025:** Latham [S] https://www.lw.com/en/insights/eighth-circuit-vacates-ftc-click-to-cancel-rule-days-before-compliance-deadline · ANPRM Mar 2026: Jones Day [S] https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses · **California AB 2863 (Jul 1, 2025):** Barnes & Thornburg [S] https://btlaw.com/en/insights/alerts/2025/california-expands-automatic-renewal-law-new-requirements-now-in-effect
+- **81M US members (2025):** HFA, Apr 9, 2026 https://www.healthandfitness.org/81-million-americans-were-members-of-a-fitness-facility-in-2025-new-hfa-report-finds/
+- **Ep 10 teaser · Meta Q3 2026 revenue $64.60B, 3.64B daily active people → ~$17.75 each (our math):** https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx
